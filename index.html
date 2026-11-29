@@ -1,187 +1,222 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Погладь меня</title>
-  <style>
-    :root { --bg1: #ffe6f0; --bg2: #ffd1e3; --ac: #ff69b4; --ac2: #ff85c0; --tx: #d63384; --cd: rgba(255,255,255,0.92); --md: #fff0f6; }
-    body.t1 { --bg1: #f3e8ff; --bg2: #e2c6ff; --ac: #a855f7; --ac2: #c084fc; --tx: #7e22ce; --md: #f8f0ff; }
-    body.t2 { --bg1: #fff0e5; --bg2: #ffd8be; --ac: #fb7185; --ac2: #fda4af; --tx: #e11d48; --md: #fff5ee; }
-    body.t3 { --bg1: #e6fff5; --bg2: #c2f5e1; --ac: #10b981; --ac2: #34d399; --tx: #047857; --md: #f0fdf8; }
-    body.t4 { --bg1: #1a1226; --bg2: #2b193d; --ac: #ec4899; --ac2: #f472b6; --tx: #f9a8d4; --cd: rgba(43,25,61,0.92); --md: #261636; }
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
-    body { font-family: -apple-system, sans-serif; background: linear-gradient(135deg, var(--bg1), var(--bg2)); height: 100dvh; overflow: hidden; display: flex; justify-content: center; align-items: center; transition: 0.4s; }
-    .top { position: fixed; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; z-index: 20; pointer-events: none; }
-    .grp { display: flex; gap: 10px; pointer-events: auto; }
-    .ibtn { width: 44px; height: 44px; border-radius: 50%; background: var(--cd); border: 2px solid var(--ac2); font-size: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.12); display: flex; align-items: center; justify-content: center; }
-    .ibtn:active { transform: scale(0.9); }
-    #start { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; background: linear-gradient(180deg, var(--bg1), var(--bg2)); z-index: 40; transition: 0.4s; }
-    #start.hid { opacity: 0; transform: scale(1.05); pointer-events: none; display: none; }
-    .cov { width: 86%; max-width: 340px; max-height: 54dvh; border-radius: 24px; border: 4px solid #fff; box-shadow: 0 12px 30px rgba(255,105,180,0.35); margin-bottom: 24px; object-fit: cover; }
-    .sbtn { background: linear-gradient(45deg, var(--ac), var(--ac2)); color: #fff; font-size: 22px; font-weight: bold; padding: 15px 40px; border: 3px solid #fff; border-radius: 50px; box-shadow: 0 8px 20px rgba(255,105,180,0.45); animation: pls 1.8s infinite; cursor: pointer; position: relative; z-index: 45; }
-    @keyframes pls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-    #game { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 16px; }
-    .cnt { background: var(--cd); color: var(--tx); font-size: 18px; font-weight: bold; padding: 8px 22px; border-radius: 20px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    .pw { width: 72vw; max-width: 270px; margin-bottom: 14px; text-align: center; }
-    .pt { font-size: 12px; font-weight: bold; color: var(--tx); margin-bottom: 5px; }
-    .pb { width: 100%; height: 10px; background: rgba(255,255,255,0.65); border-radius: 10px; overflow: hidden; border: 1px solid var(--ac2); }
-    .pf { height: 100%; width: 0%; background: linear-gradient(90deg, var(--ac), var(--ac2)); transition: 0.25s; }
-    .pbox { width: 70vw; height: 70vw; max-width: 265px; max-height: 265px; border-radius: 26px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 10px 28px rgba(0,0,0,0.15); touch-action: none; transition: 0.18s; }
-    .pbox.pet, .vp.pet { transform: scale(1.04); border-color: var(--ac); box-shadow: 0 0 28px var(--ac2); }
-    .pbox img, .vp img, .crd img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .hnt { margin-top: 12px; font-size: 14px; color: var(--tx); font-weight: 600; text-align: center; }
-    .act { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
-    .abtn { background: var(--cd); color: var(--tx); border: 2px solid var(--ac2); border-radius: 18px; padding: 9px 12px; font-size: 13px; font-weight: bold; cursor: pointer; }
-    .abtn:active { transform: scale(0.92); }
-    #mod { position: fixed; inset: 0; background: rgba(0,0,0,0.45); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; padding: 16px; z-index: 50; }
-    #mod.open { display: flex; }
-    .mbox { background: var(--md); border: 3px solid #fff; border-radius: 28px; padding: 20px; width: 100%; max-width: 360px; box-shadow: 0 15px 40px rgba(255,105,180,0.4); text-align: center; position: relative; }
-    .mt { color: var(--tx); font-size: 19px; font-weight: bold; margin-bottom: 14px; }
-    .cls { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--cd); color: var(--tx); font-weight: bold; cursor: pointer; }
-    .grd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .crd { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; border: 3px solid #fff; background: var(--cd); cursor: pointer; }
-    .crd.lck img { filter: blur(8px) brightness(0.7); }
-    .lck-ov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; font-weight: bold; font-size: 12px; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
-    #vw { display: none; flex-direction: column; align-items: center; }
-    .vr { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .nb { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ac2); background: var(--cd); color: var(--tx); font-weight: bold; cursor: pointer; }
-    .vp { width: 210px; height: 210px; border-radius: 22px; overflow: hidden; border: 3px solid #fff; touch-action: none; transition: 0.18s; }
-    .bgb { margin-top: 8px; background: var(--cd); color: var(--tx); border: 2px solid var(--ac2); border-radius: 16px; padding: 6px 14px; font-size: 13px; font-weight: bold; cursor: pointer; }
-    #hnd { position: fixed; font-size: 38px; pointer-events: none; display: none; transform: translate(-50%, -50%); z-index: 60; }
-    .prt, .phr { position: fixed; pointer-events: none; animation: up 1.1s ease-out forwards; z-index: 65; }
-    .prt { font-size: 24px; }
-    .phr { background: var(--cd); color: var(--tx); font-size: 14px; font-weight: bold; padding: 5px 12px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.15); white-space: nowrap; }
-    @keyframes up { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-80px) scale(1.25); } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Погладь меня</title>
+<style>
+:root { --bg1:#ffe6f0; --bg2:#ffd1e3; --ac:#ff69b4; --ac2:#ff85c0; --tx:#d63384; --cd:rgba(255,255,255,.92); --md:#fff0f6; }
+body.t1 { --bg1:#f3e8ff; --bg2:#e2c6ff; --ac:#a855f7; --ac2:#c084fc; --tx:#7e22ce; --md:#f8f0ff; }
+body.t2 { --bg1:#fff0e5; --bg2:#ffd8be; --ac:#fb7185; --ac2:#fda4af; --tx:#e11d48; --md:#fff5ee; }
+body.t3 { --bg1:#e6fff5; --bg2:#c2f5e1; --ac:#10b981; --ac2:#34d399; --tx:#047857; --md:#f0fdf8; }
+body.t4 { --bg1:#1a1226; --bg2:#2b193d; --ac:#ec4899; --ac2:#f472b6; --tx:#f9a8d4; --cd:rgba(43,25,61,.92); --md:#261636; }
+* { box-sizing:border-box; margin:0; padding:0; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:linear-gradient(135deg,var(--bg1),var(--bg2)); height:100dvh; overflow:hidden; display:flex; justify-content:center; align-items:center; transition:.4s; }
+.top { position:fixed; top:14px; left:14px; right:14px; display:flex; justify-content:space-between; z-index:20; pointer-events:none; }
+.grp { display:flex; gap:10px; pointer-events:auto; }
+.ibtn { width:44px; height:44px; border-radius:50%; background:var(--cd); border:2px solid var(--ac2); font-size:20px; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.12); display:flex; align-items:center; justify-content:center; }
+.ibtn:active { transform:scale(.9); }
+#start { position:fixed; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px; background:linear-gradient(180deg,var(--bg1),var(--bg2)); z-index:40; transition:.4s; }
+#start.hid { opacity:0; transform:scale(1.05); pointer-events:none; visibility:hidden; }
+.cov { width:86%; max-width:340px; max-height:54dvh; border-radius:24px; border:4px solid #fff; box-shadow:0 12px 30px rgba(255,105,180,.35); margin-bottom:24px; object-fit:cover; }
+.sbtn { background:linear-gradient(45deg,var(--ac),var(--ac2)); color:#fff; font-size:22px; font-weight:bold; padding:15px 40px; border:3px solid #fff; border-radius:50px; box-shadow:0 8px 20px rgba(255,105,180,.45); animation:pls 1.8s infinite; cursor:pointer; position:relative; z-index:45; }
+@keyframes pls { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+#game { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; padding:16px; }
+.cnt { background:var(--cd); color:var(--tx); font-size:18px; font-weight:bold; padding:8px 22px; border-radius:20px; margin-bottom:10px; box-shadow:0 4px 12px rgba(0,0,0,.1); }
+.pw { width:72vw; max-width:270px; margin-bottom:14px; text-align:center; }
+.pt { font-size:12px; font-weight:bold; color:var(--tx); margin-bottom:5px; }
+.pb { width:100%; height:10px; background:rgba(255,255,255,.65); border-radius:10px; overflow:hidden; border:1px solid var(--ac2); }
+.pf { height:100%; width:0%; background:linear-gradient(90deg,var(--ac),var(--ac2)); transition:.25s; }
+.pbox { width:70vw; height:70vw; max-width:265px; max-height:265px; border-radius:26px; overflow:hidden; border:4px solid #fff; box-shadow:0 10px 28px rgba(0,0,0,.15); touch-action:none; transition:.18s; }
+.pbox.pet,.vp.pet { transform:scale(1.04); border-color:var(--ac); box-shadow:0 0 28px var(--ac2); }
+.pbox img,.vp img,.crd img { width:100%; height:100%; object-fit:cover; pointer-events:none; }
+.hnt { margin-top:12px; font-size:14px; color:var(--tx); font-weight:600; text-align:center; }
+.act { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; justify-content:center; }
+.abtn { background:var(--cd); color:var(--tx); border:2px solid var(--ac2); border-radius:18px; padding:9px 12px; font-size:13px; font-weight:bold; cursor:pointer; }
+.abtn:active { transform:scale(.92); }
+#mod { position:fixed; inset:0; background:rgba(0,0,0,.45); backdrop-filter:blur(4px); display:none; justify-content:center; align-items:center; padding:16px; z-index:50; }
+#mod.open { display:flex; }
+.mbox { background:var(--md); border:3px solid #fff; border-radius:28px; padding:20px; width:100%; max-width:360px; max-height:85dvh; overflow:auto; box-shadow:0 15px 40px rgba(255,105,180,.4); text-align:center; position:relative; }
+.mt { color:var(--tx); font-size:19px; font-weight:bold; margin-bottom:14px; }
+.cls { position:absolute; top:14px; right:14px; width:32px; height:32px; border-radius:50%; border:none; background:var(--cd); color:var(--tx); font-weight:bold; cursor:pointer; }
+.grd { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.crd { position:relative; aspect-ratio:1; border-radius:16px; overflow:hidden; border:3px solid #fff; background:var(--cd); cursor:pointer; }
+.crd.lck img { filter:blur(8px) brightness(.7); }
+.lck-ov { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; color:#fff; font-weight:bold; font-size:12px; text-shadow:0 1px 4px rgba(0,0,0,.6); }
+#vw { display:none; flex-direction:column; align-items:center; }
+.vr { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.nb { width:36px; height:36px; border-radius:50%; border:2px solid var(--ac2); background:var(--cd); color:var(--tx); font-weight:bold; cursor:pointer; }
+.vp { width:min(210px,60vw); height:min(210px,60vw); border-radius:22px; overflow:hidden; border:3px solid #fff; touch-action:none; transition:.18s; }
+.bgb { margin-top:8px; background:var(--cd); color:var(--tx); border:2px solid var(--ac2); border-radius:16px; padding:6px 14px; font-size:13px; font-weight:bold; cursor:pointer; }
+#hnd { position:fixed; font-size:38px; pointer-events:none; display:none; transform:translate(-50%,-50%); z-index:60; }
+.prt,.phr { position:fixed; pointer-events:none; animation:up 1.1s ease-out forwards; z-index:65; }
+.prt { font-size:24px; }
+.phr { background:var(--cd); color:var(--tx); font-size:14px; font-weight:bold; padding:5px 12px; border-radius:12px; box-shadow:0 3px 10px rgba(0,0,0,.15); white-space:nowrap; }
+@keyframes up { 0%{opacity:1;transform:translateY(0) scale(1)} 100%{opacity:0;transform:translateY(-80px) scale(1.25)} }
+</style>
 </head>
 <body>
-  <div class="top">
-    <div class="grp">
-      <button class="ibtn" onclick="openHome()">🏠</button>
-      <button class="ibtn" onclick="openCol()">🎀</button>
-    </div>
-    <button class="ibtn" onclick="nextTheme()">🎨</button>
+<div class="top">
+  <div class="grp">
+    <button class="ibtn" onclick="openHome()" aria-label="Главная">🏠</button>
+    <button class="ibtn" onclick="openCol()" aria-label="Коллекция">🎀</button>
   </div>
-  <div id="start">
-    <img class="cov" src="file_0000000003d482109366d1109e83ec36.png" alt="Cover">
-    <button class="sbtn" onclick="startGame()">Начать игру</button>
+  <button class="ibtn" onclick="nextTheme()" aria-label="Сменить тему">🎨</button>
+</div>
+
+<div id="start">
+  <img class="cov" src="file_0000000003d482109366d1109e83ec36.png" alt="Обложка">
+  <button class="sbtn" onclick="startGame()">Начать игру</button>
+</div>
+
+<div id="game">
+  <div class="cnt">Очки любви: <span id="sc">0</span> 💖</div>
+  <div class="pw">
+    <div class="pt" id="pt">До нового фото: 0 / 500 ✨</div>
+    <div class="pb"><div class="pf" id="pf"></div></div>
   </div>
-  <div id="game">
-    <div class="cnt">Очки любви: <span id="sc">0</span> 💖</div>
-    <div class="pw">
-      <div class="pt" id="pt">До нового фото: 0 / 500 ✨</div>
-      <div class="pb"><div class="pf" id="pf"></div></div>
-    </div>
-    <div class="pbox" id="bx"><img src="551b32a0c25c4d7a9571f672fd8ea660.webp" alt="Photo"></div>
-    <p class="hnt">Поводи пальцем по фото или выбери подарок</p>
-    <div class="act">
-      <button class="abtn" onclick="gift('🍓',5,'Yummy! 🍓')">🍓 Вкусняшка (+5)</button>
-      <button class="abtn" onclick="gift('🤗',10,'Warm hugs! 🤗')">🤗 Обнять (+10)</button>
-      <button class="abtn" onclick="gift('🌸',15,'So pretty! 🌸')">🌸 Цветочек (+15)</button>
-    </div>
+  <div class="pbox" id="bx"><img src="551b32a0c25c4d7a9571f672fd8ea660.webp" alt="Фото"></div>
+  <p class="hnt">Поводи пальцем по фото или выбери подарок</p>
+  <div class="act">
+    <button class="abtn" onclick="gift('🍓',5,'Yummy! 🍓')">🍓 Вкусняшка (+5)</button>
+    <button class="abtn" onclick="gift('🤗',10,'Warm hugs! 🤗')">🤗 Обнять (+10)</button>
+    <button class="abtn" onclick="gift('🌸',15,'So pretty! 🌸')">🌸 Цветочек (+15)</button>
   </div>
-  <div id="mod">
-    <div class="mbox">
-      <button class="cls" onclick="closeCol()">✕</button>
-      <div class="mt">Моя коллекция 💖</div>
-      <div class="grd" id="gd"></div>
-      <div id="vw">
-        <div class="vr">
-          <button class="nb" onclick="nav(-1)">◀</button>
-          <div class="vp" id="vb"><img id="vi" src="" alt="Photo"></div>
-          <button class="nb" onclick="nav(1)">▶</button>
-        </div>
-        <div class="pt">Погладь фото пальцем 💖</div>
-        <button class="bgb" onclick="grid()">К списку фото</button>
+</div>
+
+<div id="mod">
+  <div class="mbox">
+    <button class="cls" onclick="closeCol()" aria-label="Закрыть">✕</button>
+    <div class="mt">Моя коллекция 💖</div>
+    <div class="grd" id="gd"></div>
+    <div id="vw">
+      <div class="vr">
+        <button class="nb" onclick="nav(-1)">◀</button>
+        <div class="vp" id="vb"><img id="vi" src="" alt="Фото"></div>
+        <button class="nb" onclick="nav(1)">▶</button>
       </div>
+      <div class="pt">Погладь фото пальцем 💖</div>
+      <button class="bgb" onclick="grid()">К списку фото</button>
     </div>
   </div>
-  <div id="hnd">✋</div>
-  <script>
-    var pics = [
-      { s: '551b32a0c25c4d7a9571f672fd8ea660.webp', r: 0 },
-      { s: 'export-6719499448712725149.png', r: 500 },
-      { s: 'IMG_20261129_221735.jpg', r: 1000 },
-      { s: 'IMG_20261129_221723.jpg', r: 1500 },
-      { s: 'IMG_20261129_221710.jpg', r: 2000 }
-    ];
-    var thms = ['', 't1', 't2', 't3', 't4'];
-    var ti = Number(localStorage.getItem('pt_th')) || 0;
-    if (thms[ti]) document.body.className = thms[ti];
-    function nextTheme() { ti = (ti + 1) % 5; document.body.className = thms[ti]; localStorage.setItem('pt_th', ti); }
-    var st = document.getElementById('start'), bx = document.getElementById('bx'), vb = document.getElementById('vb'), vi = document.getElementById('vi');
-    var hd = document.getElementById('hnd'), scEl = document.getElementById('sc'), ptEl = document.getElementById('pt'), pfEl = document.getElementById('pf');
-    var md = document.getElementById('mod'), gd = document.getElementById('gd'), vw = document.getElementById('vw');
-    var phr = ['meow meow', 'nya~', 'yeah', 'my kitty', 'Purr-purr~', 'So sweet!', 'Pet me more!', 'Love you 💖', 'So warm~', 'Yay! ✨', 'Cutie!'];
-    var sc = Number(localStorage.getItem('pet_game_score')) || 0, idx = 0, lh = 0, stk = 0;
-    function startGame() { st.classList.add('hid'); }
-    function openHome() { st.classList.remove('hid'); }
-    function openCol() { grid(); md.classList.add('open'); }
-    function closeCol() { md.classList.remove('open'); }
-    function upd(old) {
-scEl.textContent = sc; localStorage.setItem('pet_game_score', sc);
-for (var i = 1; i < 5; i++) {
-if (old < pics[i].r && sc >= pics[i].r) {
-var rc = bx.getBoundingClientRect();
-spw('phr', rc.left + 20, rc.top - 15, 'New photo in 🎀! 🎉');
-for (var j = 0; j < 10; j++) (function(k){ setTimeout(function(){ spw('prt', rc.left + Math.random() * rc.width, rc.top + Math.random() * rc.height, '💖'); }, k * 50); })(j);
-}
-}
-var nxt = null;
-for (var n = 0; n < pics.length; n++) { if (pics[n].r > sc) { nxt = pics[n]; break; } }
-if (nxt) { ptEl.textContent = 'До нового фото: ' + sc + ' / ' + nxt.r + ' ✨'; pfEl.style.width = ((sc - (nxt.r - 500)) / 5) + '%'; }
-else { ptEl.textContent = 'Все 5 фото открыты! 👑'; pfEl.style.width = '100%'; }
-}
-function add(p) { var o = sc; sc += p; upd(o); }
-function grid() {
-vw.style.display = 'none'; gd.style.display = 'grid'; gd.innerHTML = '';
-pics.forEach(function(p, i) {
-var ok = sc >= p.r, c = document.createElement('div');
-c.className = 'crd' + (ok ? '' : ' lck');
-c.innerHTML = '' + (ok ? '' : '🔒
-' + p.r + '');
-if (ok) c.onclick = function() { openV(i); };
-gd.appendChild(c);
-});
-}
-function openV(i) { idx = i; vi.src = pics[i].s; gd.style.display = 'none'; vw.style.display = 'flex'; }
-function nav(d) {
-var ok = [];
-for (var i = 0; i < pics.length; i++) { if (sc >= pics[i].r) ok.push(i); }
-openV(ok[(ok.indexOf(idx) + d + ok.length) % ok.length]);
-}
-md.onclick = function(e) { if (e.target === md) closeCol(); };
-upd(sc);
-function spw(c, x, y, t) {
-var e = document.createElement('div'); e.className = c; e.textContent = t; e.style.left = x + 'px'; e.style.top = y + 'px';
-document.body.appendChild(e); setTimeout(function() { e.remove(); }, 1100);
-}
-function pet(el) {
-function mv(x, y) {
-hd.style.display = 'block'; hd.style.left = x + 'px'; hd.style.top = y + 'px'; el.classList.add('pet');
-var n = Date.now();
-if (n - lh > 200) {
-spw('prt', x - 12, y - 20, '💖'); add(1); stk++;
-if (navigator.vibrate) navigator.vibrate(15);
-if (stk % 4 === 0) spw('phr', Math.min(Math.max(x - 45, 15), window.innerWidth - 135), Math.max(y - 35, 65), phr[Math.floor(Math.random() * 11)]);
-lh = n;
-}
-}
-function end() { hd.style.display = 'none'; el.classList.remove('pet'); }
-el.addEventListener('touchstart', function(e) { e.preventDefault(); var t = e.touches[0]; if (t) mv(t.clientX, t.clientY); }, { passive: false });
-el.addEventListener('touchmove', function(e) { e.preventDefault(); var t = e.touches[0]; if (t) mv(t.clientX, t.clientY); }, { passive: false });
-el.addEventListener('touchend', end);
-el.addEventListener('mousemove', function(e) { if (e.buttons === 1) mv(e.clientX, e.clientY); });
-el.addEventListener('mouseup', end); el.addEventListener('mouseleave', end);
-}
-pet(bx); pet(vb);
-function gift(em, p, t) {
-add(p); if (navigator.vibrate) navigator.vibrate(40);
-bx.classList.add('pet'); setTimeout(function() { bx.classList.remove('pet'); }, 300);
-var r = bx.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-spw('phr', cx - 45, r.top - 10, t);
-for (var i = 0; i < 8; i++) (function(k){ setTimeout(function(){ spw('prt', cx + (Math.random() - 0.5) * 180, cy + (Math.random() - 0.5) * 150, em); }, k * 60); })(i);
-}
+</div>
+<div id="hnd">✋</div>
 
+<script>
+(function(){
+  var pics = [
+    {s:'551b32a0c25c4d7a9571f672fd8ea660.webp', r:0},
+    {s:'export-6719499448712725149.png', r:500},
+    {s:'IMG_20261129_221735.jpg', r:1000},
+    {s:'IMG_20261129_221723.jpg', r:1500},
+    {s:'IMG_20261129_221710.jpg', r:2000}
+  ];
+  var thms=['','t1','t2','t3','t4'];
+  var phrases=['meow meow','nya~','yeah','my kitty','Purr-purr~','So sweet!','Pet me more!','Love you 💖','So warm~','Yay! ✨','Cutie!'];
+  function getStore(key, fallback) {
+    try { var v=localStorage.getItem(key); return v===null ? fallback : v; }
+    catch(e) { return fallback; }
+  }
+  function setStore(key, value) { try { localStorage.setItem(key,value); } catch(e) {} }
 
+  var ti=parseInt(getStore('pt_th','0'),10);
+  if(!Number.isFinite(ti) || ti<0 || ti>=thms.length) ti=0;
+  document.body.className=thms[ti];
+
+  var st=document.getElementById('start'), bx=document.getElementById('bx'), vb=document.getElementById('vb'), vi=document.getElementById('vi');
+  var hd=document.getElementById('hnd'), scEl=document.getElementById('sc'), ptEl=document.getElementById('pt'), pfEl=document.getElementById('pf');
+  var md=document.getElementById('mod'), gd=document.getElementById('gd'), vw=document.getElementById('vw');
+  var sc=parseInt(getStore('pet_game_score','0'),10);
+  if(!Number.isFinite(sc) || sc<0) sc=0;
+  var idx=0, lastHit=0, strokeCount=0;
+
+  window.nextTheme=function(){ ti=(ti+1)%thms.length; document.body.className=thms[ti]; setStore('pt_th',ti); };
+  window.startGame=function(){ st.classList.add('hid'); };
+  window.openHome=function(){ st.classList.remove('hid'); };
+  window.openCol=function(){ grid(); md.classList.add('open'); };
+  window.closeCol=function(){ md.classList.remove('open'); };
+  window.nav=function(d){
+    var unlocked=[];
+    for(var i=0;i<pics.length;i++) if(sc>=pics[i].r) unlocked.push(i);
+    if(!unlocked.length) return;
+    var pos=unlocked.indexOf(idx);
+    openV(unlocked[(pos+d+unlocked.length)%unlocked.length]);
+  };
+  window.gift=function(em,p,t){
+    var old=sc; sc+=p; upd(old);
+    if(navigator.vibrate) try{navigator.vibrate(40);}catch(e){}
+    bx.classList.add('pet'); setTimeout(function(){bx.classList.remove('pet');},300);
+    var r=bx.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+    spw('phr',cx-45,r.top-10,t);
+    for(var i=0;i<8;i++) (function(k){setTimeout(function(){spw('prt',cx+(Math.random()-.5)*180,cy+(Math.random()-.5)*150,em);},k*60);})(i);
+  };
+
+  function upd(old){
+    scEl.textContent=sc; setStore('pet_game_score',sc);
+    for(var i=1;i<pics.length;i++){
+      if(old<pics[i].r && sc>=pics[i].r){
+        var rc=bx.getBoundingClientRect();
+        spw('phr',rc.left+20,rc.top-15,'New photo! 🎀');
+        for(var j=0;j<10;j++) (function(k){setTimeout(function(){spw('prt',rc.left+Math.random()*rc.width,rc.top+Math.random()*rc.height,'💖');},k*50);})(j);
+      }
+    }
+    var nxt=null, prev=0;
+    for(var n=1;n<pics.length;n++){
+      if(pics[n].r>sc){nxt=pics[n];prev=pics[n-1].r;break;}
+    }
+    if(nxt){
+      ptEl.textContent='До нового фото: '+sc+' / '+nxt.r+' ✨';
+      pfEl.style.width=Math.max(0,Math.min(100,((sc-prev)/(nxt.r-prev))*100))+'%';
+    } else {
+      ptEl.textContent='Все 5 фото открыты! 👑';
+      pfEl.style.width='100%';
+    }
+  }
+  function add(p){var old=sc;sc+=p;upd(old);}
+  function grid(){
+    vw.style.display='none'; gd.style.display='grid'; gd.innerHTML='';
+    pics.forEach(function(p,i){
+      var ok=sc>=p.r, c=document.createElement('div');
+      c.className='crd'+(ok?'':' lck');
+      var img=document.createElement('img'); img.src=p.s; img.alt='Фото '+(i+1); c.appendChild(img);
+      if(!ok){
+        var ov=document.createElement('div'); ov.className='lck-ov'; ov.innerHTML='🔒<br>'+p.r+' 💖'; c.appendChild(ov);
+      } else c.onclick=function(){openV(i);};
+      gd.appendChild(c);
+    });
+  }
+  function openV(i){idx=i;vi.src=pics[i].s;gd.style.display='none';vw.style.display='flex';}
+  window.grid=grid;
+  md.addEventListener('click',function(e){if(e.target===md)closeCol();});
+  function spw(c,x,y,t){
+    var e=document.createElement('div');e.className=c;e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);
+    setTimeout(function(){e.remove();},1100);
+  }
+  function pet(el){
+    var active=false;
+    function mv(x,y){
+      hd.style.display='block';hd.style.left=x+'px';hd.style.top=y+'px';el.classList.add('pet');
+      var now=Date.now();
+      if(now-lastHit>200){
+        spw('prt',x-12,y-20,'💖');add(1);strokeCount++;
+        if(strokeCount%4===0){
+          var px=Math.min(Math.max(x-45,15),window.innerWidth-135);
+          spw('phr',px,Math.max(y-35,65),phrases[Math.floor(Math.random()*phrases.length)]);
+        }
+        lastHit=now;
+      }
+    }
+    function end(){active=false;hd.style.display='none';el.classList.remove('pet');}
+    el.addEventListener('touchstart',function(e){e.preventDefault();active=true;var t=e.touches[0];if(t)mv(t.clientX,t.clientY);},{passive:false});
+    el.addEventListener('touchmove',function(e){e.preventDefault();if(!active)return;var t=e.touches[0];if(t)mv(t.clientX,t.clientY);},{passive:false});
+    el.addEventListener('touchend',end);el.addEventListener('touchcancel',end);
+    el.addEventListener('mousedown',function(e){active=true;mv(e.clientX,e.clientY);});
+    el.addEventListener('mousemove',function(e){if(active && e.buttons===1)mv(e.clientX,e.clientY);});
+    el.addEventListener('mouseup',end);el.addEventListener('mouseleave',end);
+  }
+  pet(bx);pet(vb);
+  upd(sc);
+})();
+</script>
+</body>
+</html>
