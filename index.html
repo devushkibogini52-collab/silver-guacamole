@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Погладь меня</title>
+<title>Pet Me</title>
 
 <style>
 :root {
@@ -59,7 +59,7 @@ body {
   transition:.4s;
 }
 
-/* Верхняя панель */
+/* Top panel */
 .top {
   position:fixed;
   top:14px;
@@ -98,7 +98,7 @@ body {
   transform:scale(.9);
 }
 
-/* Главный экран */
+/* Start screen */
 #start {
   position:fixed;
   inset:0;
@@ -150,7 +150,7 @@ body {
   50% {transform:scale(1.06)}
 }
 
-/* Игра */
+/* Game */
 #game {
   display:flex;
   flex-direction:column;
@@ -258,7 +258,7 @@ body {
   transform:scale(.92);
 }
 
-/* Коллекция */
+/* Collection */
 #mod {
   position:fixed;
   inset:0;
@@ -389,7 +389,7 @@ body {
   cursor:pointer;
 }
 
-/* Анимации */
+/* Animations */
 #hnd {
   position:fixed;
   font-size:38px;
@@ -432,57 +432,57 @@ body {
 
 <div class="top">
   <div class="grp">
-    <button class="ibtn" id="homeBtn" aria-label="Главная">🏠</button>
-    <button class="ibtn" id="colBtn" aria-label="Коллекция">🎀</button>
+    <button class="ibtn" id="homeBtn" aria-label="Home">🏠</button>
+    <button class="ibtn" id="colBtn" aria-label="Collection">🎀</button>
   </div>
-  <button class="ibtn" id="themeBtn" aria-label="Сменить тему">🎨</button>
+  <button class="ibtn" id="themeBtn" aria-label="Change theme">🎨</button>
 </div>
 
 <div id="start">
-  <img class="cov" src="file_0000000003d482109366d1109e83ec36.png" alt="Обложка">
-  <button class="sbtn" id="startBtn">Начать игру</button>
+  <img class="cov" src="file_0000000003d482109366d1109e83ec36.png" alt="Cover">
+  <button class="sbtn" id="startBtn">Start Game</button>
 </div>
 
 <div id="game">
-  <div class="cnt">Очки любви: <span id="sc">0</span> 💖</div>
+  <div class="cnt">Love Points: <span id="sc">0</span> 💖</div>
 
   <div class="pw">
-    <div class="pt" id="pt">До нового фото: 0 / 500 ✨</div>
+    <div class="pt" id="pt">Until the next photo: 0 / 500 ✨</div>
     <div class="pb"><div class="pf" id="pf"></div></div>
   </div>
 
   <div class="pbox" id="bx">
-    <img src="551b32a0c25c4d7a9571f672fd8ea660.webp" alt="Фото">
+    <img src="551b32a0c25c4d7a9571f672fd8ea660.webp" alt="Photo">
   </div>
 
-  <p class="hnt">Поводи пальцем по фото или выбери подарок</p>
+  <p class="hnt">Stroke the photo or choose a gift</p>
 
   <div class="act">
-    <button class="abtn" onclick="gift('🍓',5,'Yummy! 🍓')">🍓 Вкусняшка (+5)</button>
-    <button class="abtn" onclick="gift('🤗',10,'Warm hugs! 🤗')">🤗 Обнять (+10)</button>
-    <button class="abtn" onclick="gift('🌸',15,'So pretty! 🌸')">🌸 Цветочек (+15)</button>
+    <button class="abtn" onclick="gift('🍓',5,'Yummy! 🍓')">🍓 Treat (+5)</button>
+    <button class="abtn" onclick="gift('🤗',10,'Warm hugs! 🤗')">🤗 Hug (+10)</button>
+    <button class="abtn" onclick="gift('🌸',15,'So pretty! 🌸')">🌸 Flower (+15)</button>
   </div>
 </div>
 
 <div id="mod">
   <div class="mbox">
-    <button class="cls" id="closeBtn" aria-label="Закрыть">✕</button>
-    <div class="mt">Моя коллекция 💖</div>
+    <button class="cls" id="closeBtn" aria-label="Close">✕</button>
+    <div class="mt">My Collection 💖</div>
     <div class="grd" id="gd"></div>
 
     <div id="vw">
       <div class="vr">
         <button class="nb" onclick="nav(-1)">◀</button>
-        <div class="vp" id="vb"><img id="vi" src="" alt="Фото"></div>
+        <div class="vp" id="vb"><img id="vi" src="" alt="Photo"></div>
         <button class="nb" onclick="nav(1)">▶</button>
       </div>
 
-      <div class="pt">Погладь фото пальцем 💖</div>
-      <button class="bgb" onclick="selectPhoto()">Выбрать для игры 💖</button>
-      <button class="bgb" onclick="grid()">К списку фото</button>
+      <div class="pt">Pet the photo 💖</div>
+      <button class="bgb" onclick="selectPhoto()">Set as Game Photo 💖</button>
+      <button class="bgb" onclick="grid()">Back to Photos</button>
     </div>
 
-    <button class="bgb" id="addPhotoBtn">📷 Добавить фото</button>
+    <button class="bgb" id="addPhotoBtn">📷 Add Photo</button>
     <input type="file" id="photoInput" accept="image/*" hidden>
   </div>
 </div>
@@ -555,7 +555,7 @@ body {
     mainImg.src=chosen;
   }
 
-  /* Смена темы */
+  /* Theme button */
   function nextTheme(){
     ti=(ti+1)%thms.length;
     document.body.className=thms[ti];
@@ -567,7 +567,7 @@ body {
     nextTheme();
   });
 
-  /* Кнопки */
+  /* Buttons */
   document.getElementById('homeBtn').addEventListener('click',function(){
     st.classList.remove('hid');
   });
@@ -583,12 +583,7 @@ body {
 
   document.getElementById('closeBtn').addEventListener('click',closeCol);
 
-  /* Коллекция */
-  function openCol(){
-    grid();
-    md.classList.add('open');
-  }
-
+  /* Collection */
   function closeCol(){
     md.classList.remove('open');
   }
@@ -620,7 +615,7 @@ body {
 
       var img=document.createElement('img');
       img.src=p.s;
-      img.alt='Фото '+(i+1);
+      img.alt='Photo '+(i+1);
       c.appendChild(img);
 
       if(!ok){
@@ -658,7 +653,7 @@ body {
       'phr',
       bx.getBoundingClientRect().left+15,
       bx.getBoundingClientRect().top-15,
-      'Фото выбрано! 💖'
+      'Photo Selected! 💖'
     );
   };
 
@@ -666,7 +661,7 @@ body {
     if(e.target===md) closeCol();
   });
 
-  /* Добавление фото с устройства */
+  /* Add photos from device */
   document.getElementById('addPhotoBtn').addEventListener('click',function(){
     photoInput.click();
   });
@@ -676,7 +671,7 @@ body {
     if(!file) return;
 
     if(!file.type.startsWith('image/')){
-      alert('Выбери изображение.');
+      alert('Please choose an image.');
       return;
     }
 
@@ -700,7 +695,7 @@ body {
         'phr',
         md.getBoundingClientRect().left+30,
         md.getBoundingClientRect().top+30,
-        'Фото добавлено! 💖'
+        'Photo Added! 💖'
       );
     };
 
@@ -708,7 +703,7 @@ body {
     photoInput.value='';
   });
 
-  /* Подарки */
+  /* Gifts */
   window.gift=function(em,p,t){
     var old=sc;
     sc+=p;
@@ -736,7 +731,7 @@ body {
     }
   };
 
-  /* Очки */
+  /* Points */
   function upd(old){
     scEl.textContent=sc;
     setStore('pet_game_score',sc);
@@ -745,7 +740,7 @@ body {
       if(old<pics[i].r && sc>=pics[i].r){
         var rc=bx.getBoundingClientRect();
 
-        spw('phr',rc.left+20,rc.top-15,'New photo! 🎀');
+        spw('phr',rc.left+20,rc.top-15,'New Photo! 🎀');
 
         for(var j=0;j<10;j++){
           (function(k){
@@ -769,10 +764,10 @@ body {
     }
 
     if(nxt){
-      ptEl.textContent='До нового фото: '+sc+' / '+nxt.r+' ✨';
+      ptEl.textContent='Until the next photo: '+sc+' / '+nxt.r+' ✨';
       pfEl.style.width=Math.max(0,Math.min(100,((sc-prev)/(nxt.r-prev))*100))+'%';
     } else {
-      ptEl.textContent='Все фото открыты! 👑';
+      ptEl.textContent='All Photos Unlocked! 👑';
       pfEl.style.width='100%';
     }
 
@@ -791,7 +786,7 @@ body {
     upd(old);
   }
 
-  /* Анимации */
+  /* Floating effects */
   function spw(c,x,y,t){
     var e=document.createElement('div');
     e.className=c;
@@ -805,7 +800,7 @@ body {
     },1100);
   }
 
-  /* Поглаживание: Pointer Events */
+  /* Petting with Pointer Events */
   function pet(el){
     var active=false;
 
@@ -871,7 +866,7 @@ body {
 
   upd(sc);
 
-  /* Восстановление дополнительных фото */
+  /* Restore custom photos */
   try{
     var custom=getStore('pet_game_custom','[]');
     var arr=JSON.parse(custom);
