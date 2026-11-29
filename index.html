@@ -1,85 +1,194 @@
-<!DOCTYPE html>
+
+      <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Погладь меня</title>
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #ffe6f0 0%, #ffd1e3 100%);
       height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #start-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(180deg, #fff0f6 0%, #ffd6e7 100%);
+      z-index: 10;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #start-screen.hidden {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .cover-img {
+      width: 90%;
+      max-width: 420px;
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(255, 105, 180, 0.35);
+      border: 4px solid #ffffff;
+      margin-bottom: 30px;
+      object-fit: cover;
+    }
+
+    .start-btn {
+      background: linear-gradient(45deg, #ff69b4, #ff85c0);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: bold;
+      padding: 16px 42px;
+      border: 3px solid #ffffff;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
+      animation: pulse 1.8s infinite;
+      transition: transform 0.2s;
+    }
+
+    .start-btn:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    #game-screen {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #1a1a1a;
-      color: white;
-      font-family: sans-serif;
-      overflow: hidden;
-      user-select: none;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
     }
+
+    .counter {
+      background: rgba(255, 255, 255, 0.8);
+      color: #d63384;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 8px 20px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(255, 105, 180, 0.2);
+    }
+
     .photo-box {
       position: relative;
-      border-radius: 20px;
+      width: 280px;
+      height: 280px;
+      border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      border: 4px solid #ffffff;
+      touch-action: none;
     }
-    img {
-      display: block;
-      max-width: 85vw;
-      max-height: 70vh;
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       pointer-events: none;
     }
+
+    p {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #b8296e;
+      font-weight: 600;
+      text-align: center;
+    }
+
     #hand {
       position: fixed;
-      font-size: 64px;
+      font-size: 40px;
       pointer-events: none;
-      transform: translate(-50%, -50%);
       display: none;
-      z-index: 10;
+      transform: translate(-50%, -50%);
+      z-index: 5;
     }
-    .petting {
-      animation: rub 0.25s infinite alternate;
-    }
-    @keyframes rub {
-      from { transform: translate(-50%, -50%) rotate(-15deg) scale(1); }
-      to   { transform: translate(-40%, -45%) rotate(15deg) scale(1.1); }
-    }
+
     .heart {
       position: fixed;
       font-size: 24px;
       pointer-events: none;
       animation: floatUp 1s ease-out forwards;
+      z-index: 6;
     }
+
     @keyframes floatUp {
-      0%   { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-80px) scale(1.4); }
     }
   </style>
 </head>
 <body>
 
-  <div class="photo-box" id="box">
-    <img src="551b32a0c25c4d7a9571f672fd8ea660.webp" alt="quy">
+  <div id="start-screen">
+    <img class="cover-img" src="file_0000000003d482109366d1109e83ec36.png" alt="Обложка">
+    <button class="start-btn" id="start-btn">Начать игру</button>
   </div>
-  <p>Поводи пальцем по фото, чтобы погладить</p>
-  <div id="hand">🤚</div>
+
+  <div id="game-screen">
+    <div class="counter">Поглажено раз: <span id="score">0</span> 💖</div>
+    <div class="photo-box" id="box">
+      <img src="551b32a0c25c4d7a9571f672fd8ea660.webp" alt="Фото">
+    </div>
+    <p>Поводи пальцем по фото, чтобы погладить</p>
+  </div>
+
+  <div id="hand">✋</div>
 
   <script>
+    const startScreen = document.getElementById('start-screen');
+    const startBtn = document.getElementById('start-btn');
     const box = document.getElementById('box');
     const hand = document.getElementById('hand');
+    const scoreEl = document.getElementById('score');
+
     let lastHeart = 0;
+    let score = 0;
+
+    startBtn.addEventListener('click', () => {
+      startScreen.classList.add('hidden');
+    });
 
     function moveHand(x, y) {
       hand.style.display = 'block';
       hand.style.left = x + 'px';
       hand.style.top = y + 'px';
-      hand.classList.add('petting');
 
       const now = Date.now();
       if (now - lastHeart > 200) {
         spawnHeart(x, y);
+        score++;
+        scoreEl.textContent = score;
         lastHeart = now;
       }
     }
@@ -87,27 +196,31 @@
     function spawnHeart(x, y) {
       const heart = document.createElement('div');
       heart.className = 'heart';
-      heart.textContent = '❤️';
-      heart.style.left = (x + (Math.random() * 40 - 20)) + 'px';
+      heart.textContent = '💖';
+      heart.style.left = (x - 12) + 'px';
       heart.style.top = (y - 20) + 'px';
       document.body.appendChild(heart);
       setTimeout(() => heart.remove(), 1000);
     }
-
-    box.addEventListener('mousemove', (e) => moveHand(e.clientX, e.clientY));
-    box.addEventListener('mouseleave', () => {
-      hand.style.display = 'none';
-      hand.classList.remove('petting');
-    });
 
     box.addEventListener('touchmove', (e) => {
       e.preventDefault();
       const touch = e.touches[0];
       moveHand(touch.clientX, touch.clientY);
     }, { passive: false });
+
     box.addEventListener('touchend', () => {
       hand.style.display = 'none';
-      hand.classList.remove('petting');
+    });
+
+    box.addEventListener('mousemove', (e) => {
+      if (e.buttons === 1) {
+        moveHand(e.clientX, e.clientY);
+      }
+    });
+
+    box.addEventListener('mouseup', () => {
+      hand.style.display = 'none';
     });
   </script>
 </body>
