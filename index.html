@@ -12,7 +12,8 @@ body.t3 { --bg1:#e6fff5; --bg2:#c2f5e1; --ac:#10b981; --ac2:#34d399; --tx:#04785
 body.t4 { --bg1:#1a1226; --bg2:#2b193d; --ac:#ec4899; --ac2:#f472b6; --tx:#f9a8d4; --cd:rgba(43,25,61,.92); --md:#261636; }
 * { box-sizing:border-box; margin:0; padding:0; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
 body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:linear-gradient(135deg,var(--bg1),var(--bg2)); height:100dvh; overflow:hidden; display:flex; justify-content:center; align-items:center; transition:.4s; }
-.top { position:fixed; top:14px; left:14px; right:14px; display:flex; justify-content:space-between; z-index:45; pointer-events:none; }
+.top { position:fixed; top:14px; left:14px; right:14px; display:flex; justify-content:space-between; z-index:100; pointer-events:none; }
+.top .ibtn { pointer-events:auto; }
 .grp { display:flex; gap:10px; pointer-events:auto; }
 .ibtn { width:44px; height:44px; border-radius:50%; background:var(--cd); border:2px solid var(--ac2); font-size:20px; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.12); display:flex; align-items:center; justify-content:center; }
 .ibtn:active { transform:scale(.9); }
@@ -130,6 +131,8 @@ body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; backg
   var sc=parseInt(getStore('pet_game_score','0'),10);
   if(!Number.isFinite(sc) || sc<0) sc=0;
   var idx=0, lastHit=0, strokeCount=0;
+  var chosen=getStore('pet_game_photo', pics[0].s);
+  if(pics.some(function(p){return p.s===chosen && sc>=p.r;})) mainImg.src=chosen;
 
   window.nextTheme=function(){ ti=(ti+1)%thms.length; document.body.className=thms[ti]; setStore('pt_th',ti); };
   window.startGame=function(){ st.classList.add('hid'); };
@@ -187,7 +190,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; backg
     });
   }
   function openV(i){idx=i;vi.src=pics[i].s;gd.style.display='none';vw.style.display='flex';}
-  window.selectPhoto=function(){ if(sc < pics[idx].r) return; mainImg.src=pics[idx].s; closeCol(); spw('phr',bx.getBoundingClientRect().left+15,bx.getBoundingClientRect().top-15,'Фото выбрано! 💖'); };
+  window.selectPhoto=function(){ if(sc < pics[idx].r) return; mainImg.src=pics[idx].s; setStore('pet_game_photo',pics[idx].s); closeCol(); spw('phr',bx.getBoundingClientRect().left+15,bx.getBoundingClientRect().top-15,'Фото выбрано! 💖'); };
   window.grid=grid;
   md.addEventListener('click',function(e){if(e.target===md)closeCol();});
   function spw(c,x,y,t){
