@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Погладь меня</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #1a1a1a;
+      color: white;
+      font-family: sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+    .photo-box {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    img {
+      display: block;
+      max-width: 85vw;
+      max-height: 70vh;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    #hand {
+      position: fixed;
+      font-size: 64px;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      display: none;
+      z-index: 10;
+    }
+    .petting {
+      animation: rub 0.25s infinite alternate;
+    }
+    @keyframes rub {
+      from { transform: translate(-50%, -50%) rotate(-15deg) scale(1); }
+      to   { transform: translate(-40%, -45%) rotate(15deg) scale(1.1); }
+    }
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      pointer-events: none;
+      animation: floatUp 1s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0%   { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="photo-box" id="box">
+    <img src="551b32a0c25c4d7a9571f672fd8ea660.webp" alt="quy">
+  </div>
+  <p>Поводи пальцем по фото, чтобы погладить</p>
+  <div id="hand">🤚</div>
+
+  <script>
+    const box = document.getElementById('box');
+    const hand = document.getElementById('hand');
+    let lastHeart = 0;
+
+    function moveHand(x, y) {
+      hand.style.display = 'block';
+      hand.style.left = x + 'px';
+      hand.style.top = y + 'px';
+      hand.classList.add('petting');
+
+      const now = Date.now();
+      if (now - lastHeart > 200) {
+        spawnHeart(x, y);
+        lastHeart = now;
+      }
+    }
+
+    function spawnHeart(x, y) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤️';
+      heart.style.left = (x + (Math.random() * 40 - 20)) + 'px';
+      heart.style.top = (y - 20) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+    }
+
+    box.addEventListener('mousemove', (e) => moveHand(e.clientX, e.clientY));
+    box.addEventListener('mouseleave', () => {
+      hand.style.display = 'none';
+      hand.classList.remove('petting');
+    });
+
+    box.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const touch = e.touches[0];
+      moveHand(touch.clientX, touch.clientY);
+    }, { passive: false });
+    box.addEventListener('touchend', () => {
+      hand.style.display = 'none';
+      hand.classList.remove('petting');
+    });
+  </script>
+</body>
+</html>
