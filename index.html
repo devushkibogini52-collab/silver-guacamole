@@ -1,227 +1,131 @@
-
-      <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Погладь меня</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #ffe6f0 0%, #ffd1e3 100%);
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    #start-screen {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      text-align: center;
-      background: linear-gradient(180deg, #fff0f6 0%, #ffd6e7 100%);
-      z-index: 10;
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    #start-screen.hidden {
-      opacity: 0;
-      transform: scale(1.05);
-      pointer-events: none;
-    }
-
-    .cover-img {
-      width: 90%;
-      max-width: 420px;
-      border-radius: 24px;
-      box-shadow: 0 12px 35px rgba(255, 105, 180, 0.35);
-      border: 4px solid #ffffff;
-      margin-bottom: 30px;
-      object-fit: cover;
-    }
-
-    .start-btn {
-      background: linear-gradient(45deg, #ff69b4, #ff85c0);
-      color: #ffffff;
-      font-size: 24px;
-      font-weight: bold;
-      padding: 16px 42px;
-      border: 3px solid #ffffff;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
-      animation: pulse 1.8s infinite;
-      transition: transform 0.2s;
-    }
-
-    .start-btn:active {
-      transform: scale(0.95);
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-      100% { transform: scale(1); }
-    }
-
-    #game-screen {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      padding: 20px;
-    }
-
-    .counter {
-      background: rgba(255, 255, 255, 0.8);
-      color: #d63384;
-      font-size: 18px;
-      font-weight: bold;
-      padding: 8px 20px;
-      border-radius: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 12px rgba(255, 105, 180, 0.2);
-    }
-
-    .photo-box {
-      position: relative;
-      width: 280px;
-      height: 280px;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-      border: 4px solid #ffffff;
-      touch-action: none;
-    }
-
-    .photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-
-    p {
-      margin-top: 20px;
-      font-size: 18px;
-      color: #b8296e;
-      font-weight: 600;
-      text-align: center;
-    }
-
-    #hand {
-      position: fixed;
-      font-size: 40px;
-      pointer-events: none;
-      display: none;
-      transform: translate(-50%, -50%);
-      z-index: 5;
-    }
-
-    .heart {
-      position: fixed;
-      font-size: 24px;
-      pointer-events: none;
-      animation: floatUp 1s ease-out forwards;
-      z-index: 6;
-    }
-
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-80px) scale(1.4); }
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: linear-gradient(135deg, #ffe6f0, #ffd1e3); height: 100dvh; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+    #start-screen { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; background: linear-gradient(180deg, #fff0f6, #ffd6e7); z-index: 20; transition: 0.4s; }
+    #start-screen.hidden { opacity: 0; transform: scale(1.05); pointer-events: none; }
+    .cover-img { width: 86%; max-width: 340px; max-height: 54dvh; border-radius: 24px; border: 4px solid #fff; box-shadow: 0 12px 30px rgba(255, 105, 180, 0.35); margin-bottom: 24px; object-fit: cover; }
+    .start-btn { background: linear-gradient(45deg, #ff69b4, #ff85c0); color: #fff; font-size: 22px; font-weight: bold; padding: 15px 38px; border: 3px solid #fff; border-radius: 50px; box-shadow: 0 8px 20px rgba(255, 105, 180, 0.5); animation: pulse 1.8s infinite; cursor: pointer; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    .home-btn { position: fixed; top: 14px; left: 14px; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.9); border: 2px solid #ffb3d9; font-size: 19px; z-index: 10; cursor: pointer; }
+    #game-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 16px; }
+    .counter { background: rgba(255,255,255,0.9); color: #d63384; font-size: 18px; font-weight: bold; padding: 8px 22px; border-radius: 20px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(255, 105, 180, 0.2); }
+    .photo-box { width: 72vw; height: 72vw; max-width: 270px; max-height: 270px; border-radius: 26px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 10px 28px rgba(0,0,0,0.15); touch-action: none; transition: 0.18s; }
+    .photo-box.petting { transform: scale(1.04); border-color: #ff85c0; box-shadow: 0 0 26px rgba(255, 105, 180, 0.7); }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .hint { margin-top: 14px; font-size: 15px; color: #b8296e; font-weight: 600; text-align: center; }
+    .actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; justify-content: center; }
+    .action-btn { background: #fff; color: #d63384; border: 2px solid #ffb3d9; border-radius: 18px; padding: 10px 12px; font-size: 13px; font-weight: bold; box-shadow: 0 4px 10px rgba(255, 105, 180, 0.2); cursor: pointer; }
+    .action-btn:active { transform: scale(0.92); background: #fff0f6; }
+    #hand { position: fixed; font-size: 38px; pointer-events: none; display: none; transform: translate(-50%, -50%); z-index: 15; }
+    .particle, .phrase { position: fixed; pointer-events: none; animation: floatUp 1.1s ease-out forwards; z-index: 16; }
+    .particle { font-size: 24px; }
+    .phrase { background: rgba(255,255,255,0.95); color: #d63384; font-size: 14px; font-weight: bold; padding: 5px 12px; border-radius: 12px; box-shadow: 0 3px 10px rgba(255, 105, 180, 0.25); white-space: nowrap; }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-80px) scale(1.25); } }
   </style>
 </head>
 <body>
-
   <div id="start-screen">
-    <img class="cover-img" src="file_0000000003d482109366d1109e83ec36.png" alt="Обложка">
+    <img class="cover-img" src="file_0000000003d482109366d1109e83ec36.png" alt="Cover">
     <button class="start-btn" id="start-btn">Начать игру</button>
   </div>
 
+  <button class="home-btn" id="home-btn">🏠</button>
+
   <div id="game-screen">
-    <div class="counter">Поглажено раз: <span id="score">0</span> 💖</div>
+    <div class="counter">Очки любви: <span id="score">0</span> 💖</div>
     <div class="photo-box" id="box">
-      <img src="551b32a0c25c4d7a9571f672fd8ea660.webp" alt="Фото">
+      <img src="551b32a0c25c4d7a9571f672fd8ea660.webp" alt="Photo">
     </div>
-    <p>Поводи пальцем по фото, чтобы погладить</p>
+    <p class="hint">Поводи пальцем по фото или выбери подарок</p>
+    <div class="actions">
+      <button class="action-btn" onclick="giveGift('🍓', 5, 'Yummy! 🍓')">🍓 Вкусняшка (+5)</button>
+      <button class="action-btn" onclick="giveGift('🤗', 10, 'Warm hugs! 🤗')">🤗 Обнять (+10)</button>
+      <button class="action-btn" onclick="giveGift('🌸', 15, 'So pretty! 🌸')">🌸 Цветочек (+15)</button>
+    </div>
   </div>
 
   <div id="hand">✋</div>
 
   <script>
     const startScreen = document.getElementById('start-screen');
-    const startBtn = document.getElementById('start-btn');
     const box = document.getElementById('box');
     const hand = document.getElementById('hand');
     const scoreEl = document.getElementById('score');
-
+    const phrases = new Array('meow meow', 'nya~', 'yeah', 'my kitty', 'Purr-purr~', 'So sweet!', 'Pet me more!', 'Love you 💖', 'So warm~', 'Yay! ✨', 'Cutie!');
     let lastHeart = 0;
-    let score = 0;
+    let strokes = 0;
+    let score = Number(localStorage.getItem('pet_game_score')) || 0;
+    scoreEl.textContent = score;
 
-    startBtn.addEventListener('click', () => {
-      startScreen.classList.add('hidden');
-    });
+    function addScore(pts) {
+      score += pts;
+      scoreEl.textContent = score;
+      localStorage.setItem('pet_game_score', score);
+    }
+
+    document.getElementById('start-btn').onclick = () => startScreen.classList.add('hidden');
+    document.getElementById('home-btn').onclick = () => startScreen.classList.remove('hidden');
 
     function moveHand(x, y) {
       hand.style.display = 'block';
       hand.style.left = x + 'px';
       hand.style.top = y + 'px';
-
+      box.classList.add('petting');
       const now = Date.now();
       if (now - lastHeart > 200) {
-        spawnHeart(x, y);
-        score++;
-        scoreEl.textContent = score;
+        spawn('particle', x - 12, y - 20, '💖');
+        addScore(1);
+        strokes++;
+        if (navigator.vibrate) navigator.vibrate(15);
+        if (strokes % 4 === 0) {
+          const text = phrases.at(Math.floor(Math.random() * phrases.length));
+          spawn('phrase', Math.min(Math.max(x - 45, 15), window.innerWidth - 135), Math.max(y - 35, 65), text);
+        }
         lastHeart = now;
       }
     }
 
-    function spawnHeart(x, y) {
-      const heart = document.createElement('div');
-      heart.className = 'heart';
-      heart.textContent = '💖';
-      heart.style.left = (x - 12) + 'px';
-      heart.style.top = (y - 20) + 'px';
-      document.body.appendChild(heart);
-      setTimeout(() => heart.remove(), 1000);
+    function stopPet() {
+      hand.style.display = 'none';
+      box.classList.remove('petting');
     }
 
-    box.addEventListener('touchmove', (e) => {
-      e.preventDefault();
-      const touch = e.touches[0];
-      moveHand(touch.clientX, touch.clientY);
-    }, { passive: false });
+    function spawn(cls, x, y, content) {
+      const el = document.createElement('div');
+      el.className = cls;
+      el.textContent = content;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
 
-    box.addEventListener('touchend', () => {
-      hand.style.display = 'none';
-    });
-
-    box.addEventListener('mousemove', (e) => {
-      if (e.buttons === 1) {
-        moveHand(e.clientX, e.clientY);
+    function giveGift(emoji, pts, text) {
+      addScore(pts);
+      if (navigator.vibrate) navigator.vibrate(40);
+      box.classList.add('petting');
+      setTimeout(() => box.classList.remove('petting'), 300);
+      const r = box.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      spawn('phrase', cx - 45, r.top - 10, text);
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => spawn('particle', cx + (Math.random() - 0.5) * 180, cy + (Math.random() - 0.5) * 150, emoji), i * 60);
       }
-    });
+    }
 
-    box.addEventListener('mouseup', () => {
-      hand.style.display = 'none';
-    });
+    box.addEventListener('touchstart', (e) => { e.preventDefault(); const t = e.touches.item(0); if (t) moveHand(t.clientX, t.clientY); }, { passive: false });
+    box.addEventListener('touchmove', (e) => { e.preventDefault(); const t = e.touches.item(0); if (t) moveHand(t.clientX, t.clientY); }, { passive: false });
+    box.addEventListener('touchend', stopPet);
+    box.addEventListener('mousemove', (e) => { if (e.buttons === 1) moveHand(e.clientX, e.clientY); });
+    box.addEventListener('mouseup', stopPet);
+    box.addEventListener('mouseleave', stopPet);
   </script>
 </body>
 </html>
